@@ -1,5 +1,7 @@
 # ZECNB Phase 2 evidence report
 
+> **Archive.** This historical document predates the final mainnet results. See the [current submission](submission.md) and [NoirWallet guide](shielded.md).
+
 This release supports open BEP-20 discovery, contract import, route simulation and exact BSC transaction review. It has no mainnet sender. No mainnet funds moved. Test transactions used a local fork with disposable accounts and synthetic USDT. Those results say nothing about native ZEC delivery.
 
 ## Decisive acceptance run

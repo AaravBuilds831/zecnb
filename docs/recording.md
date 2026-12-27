@@ -1,5 +1,7 @@
 # ZECNB · 90-second recording plan
 
+> **Archive.** This historical document predates the final mainnet results. See the [current submission](submission.md) and [NoirWallet guide](shielded.md).
+
 **Opening line** — “What if you could use Zcash on BNB Chain and decide whether to keep your ZEC?”
 
 Use the production interface for navigation and the team’s completed runs for evidence. No additional payment or wallet signature is needed to record the walkthrough.
@@ -38,27 +40,3 @@ Keep full precision in evidence views. The large captions can use these values.
 - **Trade** — 0.01 ZEC funded the purchase. 6.70 USDT spent. 4.60 CAKE minimum. 4.60937356 CAKE received.
 - **Loan** — 0.00109101 ZEC deposited. 0.25 USDT borrowed. 0.25057534 USDT repaid. 0.00107101 ZEC returned.
 - **Settlement** — 0.00002 ZEC return fee. Zero debt. Zero residual USDT allowances.
-
-## Submission handoff
-
-[HackQuest](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) requires four links. The general submission deadline listed on December 21, 2026 was January 15, 2027 at 23:59 UTC. Check the track page for any changes.
-
-| Link | Status |
-| --- | --- |
-| [Project codebase](https://github.com/laxmifashionmart-bit/zecnb) | Public |
-| [App website](https://zecnb.vercel.app) | Production |
-| X post introducing the product | Publish the draft below and paste its URL |
-| Video pitch | Record, upload and paste the public video URL |
-
-The track also asks for verifiable ZEC evidence. Include the [mainnet proof page](https://zecnb.vercel.app/proof) together with the approved transaction references for at least one run.
-
-1. Watch the exported cut once without audio and once on a phone. Check captions, legibility, timing and the distinction between simulation and mainnet evidence.
-2. Verify the [app](https://zecnb.vercel.app), [repository](https://github.com/laxmifashionmart-bit/zecnb), [proof page](https://zecnb.vercel.app/proof), published video and any required social link in a signed-out browser before submission.
-3. Use the [entry copy](submission.md). Supply only approved evidence links. Recheck the current [event instructions](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) for deadlines, eligibility and required fields.
-4. Keep the mainnet scope explicit. The loan used an operator-controlled transparent vault and team funds. A second EVM wallet participated in the earlier trade. A new recording needs its own published URL. The older simulation clip in this repository covers a different walkthrough.
-
-## X post draft
-
-[Download the 1200 × 630 share image](https://zecnb.vercel.app/share.jpg)
-
-Use native ZEC on BNB Chain with ZECNB. Buy BEP-20 tokens with a minimum output or borrow USDT against ZEC in our custodial pilot. We tested both on mainnet and completed the loan using only NoirWallet. #BNBChain #Zcash https://zecnb.vercel.app

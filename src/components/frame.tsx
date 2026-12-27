@@ -167,7 +167,7 @@ export function Frame({ children }: { children: React.ReactNode }) {
           <a href="/testnet">Testnet</a>
           <a href="/orders">Activity</a>
           <a
-            href="https://github.com/laxmifashionmart-bit/zecnb"
+            href="https://github.com/AaravBuilds831/zecnb"
             rel="noreferrer"
           >
             GitHub <ArrowUpRight size={13} />

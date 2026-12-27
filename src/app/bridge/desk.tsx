@@ -430,7 +430,7 @@ export default function Bridge({ cfg }: { cfg: Config | null }) {
                 funds.
               </p>
               <a
-                href="https://github.com/laxmifashionmart-bit/zecnb/blob/main/docs/bridge.md"
+                href="https://github.com/AaravBuilds831/zecnb/blob/main/docs/bridge.md"
                 className="link"
               >
                 Setup and test instructions

@@ -1,18 +1,35 @@
 # ZECNB · build status
 
-[Live app](https://zecnb.vercel.app) · [Reproduction guide](README.md#reproduce-the-checks) · [Submission](docs/submission.md) · [Recording plan](docs/recording.md)
+[Live app](https://zecnb.vercel.app) · [Reproduction guide](README.md#reproduce-the-checks) · [Submission](docs/submission.md) · [Watch the walkthrough](https://youtu.be/hypJ0zZCSrg) · [Read the X announcement](https://x.com/ZECNBapp/status/2135280790263210481)
 
 ## Mainnet acceptance
 
-Two separate team-funded mainnet tests completed. The [evidence checklist](docs/submission.md#evidence-checklist) covers the exact transfers, fees and settlement amounts. Private wallet journals and identifying transaction records are excluded from this summary.
+Five team-funded mainnet runs completed. The final portfolio, balance masking, selective disclosure and receipt checks also passed in the team walkthrough. The [evidence checklist](docs/submission.md#evidence-checklist) covers the exact transfers, fees and settlement amounts. Private wallet journals and identifying transaction records are excluded from this summary.
 
 | Product | Mainnet result | Verification boundary |
 | --- | --- | --- |
+| Shielded ZEC to native BNB | 0.0014 ZEC delivered 0.001893030424477947 BNB. | Zero transparent inputs and no BSC gas spent by the recipient. |
+| Shielded ZEC to CAKE | 0.0015 ZEC delivered 0.92710231431241584 USDT. Spending 0.91 USDT returned 0.648940777462279624 CAKE. | [Trade evidence](https://zecnb.vercel.app/proof#shielded-trade) and finalized V3 receipt. |
+| Shielded V2 loan | 0.00115101 ZEC secured 0.25 USDT. The borrower repaid 0.250575342465753424 USDT and confirmed 0.00111501 ZEC returned. | [Shielded V2 pool on BscScan](https://bscscan.com/address/0x5784f456E472DB1b9909BFcC407158BF8E1F9EC0). The custodian handled ZEC manually. Receipt of the shielded return was checked in NoirWallet. |
 | Native ZEC funding and protected CAKE purchase | 1Click delivered 6.764646221631943246 USDT from 0.01 ZEC. PancakeSwap V3 returned 4.609373555159131046 CAKE for 6.70 USDT with a 4.60 CAKE minimum. | The team checked the BSC receipt, balances and zero residual router allowance. Matching the ZEC transfer to the delivery also depends on 1Click records. |
 | Native ZEC custody pilot | A 2 USDT supply supported a 0.25 USDT draw against 0.00109101 ZEC. The borrower repaid and received 0.00107101 ZEC after the return fee. The custodian collected the spread and the lender withdrew. | Review covered 17 BSC transactions including setup and two Zcash transactions. The return spent the deposited output. A second BSC RPC confirmed the lender balance. The closed pool held no cash, active debt, reserves, shares or fees. |
-| Multiuser contract tests | Two borrowers and two lenders exercised reservations and repayment on a disposable local BSC fork. | The mainnet loan had one borrower and one lender who also served as custodian. No third-party funds or public scale tests were involved. |
+| Separate local coverage | Two borrowers and two lenders exercised reservations and repayment on a disposable local BSC fork. | The earlier transparent loan had one borrower and one lender who also served as custodian. No third-party funds or public scale tests were involved. |
 
-The contract used in the mainnet custody test matched the runtime artifact from revision `f18a2bb`. Its BSC accounting is separate from the operator's manual custody on Zcash. The pilot remains unaudited. The pilot used only team funds.
+The contract used in the earlier transparent custody test matched the runtime artifact from revision `f18a2bb`. Its BSC accounting is separate from the operator's manual custody on Zcash. The pilot remains unaudited. The pilot used only team funds.
+
+## Route status
+
+- [Trade](https://zecnb.vercel.app/trade) and [Fund](https://zecnb.vercel.app/fund) support eligible wallet-confirmed funding. Protected buys require verified funding and a qualifying route.
+- [Custody](https://zecnb.vercel.app/custody) is the invitation-only lending pilot with NoirWallet for Zcash and BSC. The completed test pool has no outstanding loan or available supply at the recorded snapshot.
+- [Proof](https://zecnb.vercel.app/proof) matches transaction IDs locally and links to chain explorers. [Verify](https://zecnb.vercel.app/verify) handles supported receipt files. Wallet use and user intent cannot be inferred solely from transaction records.
+- [Demo](https://zecnb.vercel.app/demo) and [Pool demo](https://zecnb.vercel.app/pool-demo) use simulations. The multisignature pool, independent bridge and wrapped-collateral trial are separate implementations. Their artifacts cannot establish a native custody loan.
+## Post-submission documentation review
+
+The local unit suite passed all 314 tests across 26 files. The only application edits changed the repository links in the footer and bridge guide. This review used no wallet signatures or new mainnet transactions.
+
+## Historical checkpoints
+
+The entries below describe the build at each milestone. For completed live runs see [mainnet acceptance](#mainnet-acceptance).
 
 ## Phase 12 · Shielded inputs and returns
 
@@ -21,7 +38,7 @@ The contract used in the mainnet custody test matched the runtime artifact from 
 - The [V2 guide](docs/shielded.md) covers the new deployment, account roles, selective disclosure and recovery. A web deployment alone creates no lending instance. Both previous mainnet examples remain V1 or transparent.
 - An isolated BSC test used pinned token and factory bytecode with disposable balances. Separate browser sessions with simulated wallet providers exercised the V2 deposit through borrower acknowledgment, including rejected mismatched IDs and redaction checks.
 - A separate Zcash consensus test used a fresh zcashd 6.20.0 regtest node. An Orchard sender paid 109,101 zatoshis to one public vault with zero transparent inputs. The return spent that output and the recipient wallet read 94,101 zatoshis and the memo. Each transaction had 24 confirmations and a 15,000-zatoshi fee. These are local test amounts.
-- No mainnet shielded transfer, live V2 pool address or new wallet authorization is asserted.
+- This local checkpoint preceded the live Shielded V2 run documented above.
 
 ## Part 11 submission build · December 21, 2026
 
@@ -29,14 +46,6 @@ The contract used in the mainnet custody test matched the runtime artifact from 
 - The protected swap and lending EVM tests, two-lender and two-borrower BSC fork, sample receipt replay, lint, type check, build and client secret scan passed.
 - The updated custody interface completed a separate 2 USDT lifecycle with a NoirWallet-compatible browser fixture, a local copy of BSC bytecode and a Zcash regtest node. This differs from the earlier 0.25 USDT mainnet draw.
 - Local proof matching found all four trade and fifteen custody transaction IDs in the team evidence file with no API calls. The IDs remain separate from the public app. Matching is an index into previously recorded results. Use explorer receipts for independent confirmation.
-
-## Route status
-
-- [Trade](https://zecnb.vercel.app/trade) and [Fund](https://zecnb.vercel.app/fund) support eligible wallet-confirmed funding. Protected buys require verified funding and a qualifying route.
-- [Custody](https://zecnb.vercel.app/custody) is the invitation-only lending pilot with NoirWallet for Zcash and BSC. The completed test pool has no outstanding loan or available supply at the recorded snapshot.
-- [Proof](https://zecnb.vercel.app/proof) matches transaction IDs locally and links to chain explorers. [Verify](https://zecnb.vercel.app/verify) handles supported receipt files. Wallet use and user intent cannot be inferred solely from transaction records.
-- [Demo](https://zecnb.vercel.app/demo) and [Pool demo](https://zecnb.vercel.app/pool-demo) use simulations. The multisignature pool, independent bridge and wrapped-collateral trial are separate implementations. Their artifacts cannot establish a native custody loan.
-- The [recording plan](docs/recording.md) covers the live interface and prior evidence. Final video publication and contest submission are separate owner actions.
 
 ## Earlier engineering logs
 

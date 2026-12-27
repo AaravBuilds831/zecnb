@@ -1,6 +1,8 @@
 # ZECNB — Bringing ZEC to BNB Chain
 
-**Shielded Labs × NoirWallet** · [Live app](https://zecnb.vercel.app) · [Mainnet proof](https://zecnb.vercel.app/proof) · [Source and setup](https://github.com/laxmifashionmart-bit/zecnb) · [Wallet-free demo](https://zecnb.vercel.app/demo)
+**Shielded Labs × NoirWallet** · [Live app](https://zecnb.vercel.app) · [Mainnet proof](https://zecnb.vercel.app/proof) · [Source and setup](https://github.com/AaravBuilds831/zecnb) · [Wallet-free demo](https://zecnb.vercel.app/demo)
+
+[Watch the walkthrough](https://youtu.be/hypJ0zZCSrg) · [Read the X announcement](https://x.com/ZECNBapp/status/2135280790263210481)
 
 ## Short description
 
@@ -40,9 +42,15 @@ The first trade and loan used transparent transfers. The later tests started wit
 
 [Get BNB for gas](https://zecnb.vercel.app/trade?gas=1) offers a separate 1Click conversion for users without BNB. It requires a new ZEC payment and charges its own network fee. The historical tests above used pre-funded BNB. [Portfolio](https://zecnb.vercel.app/portfolio) brings balances, selected BEP-20 holdings, lending, borrowing and encrypted order history together. Neither flow requires public disclosure of a receipt.
 
+In a separate mainnet test, 1Click delivered **0.001893030424477947 BNB** for 0.0014 shielded ZEC. The Zcash network fee was 0.000036 ZEC. The payment had zero transparent inputs and required no gas from the receiving BSC wallet.
+
 ## Evidence checklist
 
-The [shielded results](https://zecnb.vercel.app/proof#shielded-trade) summarize the two later runs. For review, share only selected transaction references through the local disclosure tool. A shielded-input check can establish that a deposit had zero transparent inputs. The V2 loan contract shows the draw, repayment, acknowledgment and closure. Its commitments keep raw Zcash IDs and the shielded destination off BSC. Matching the public contract alone cannot establish the private receiver.
+[Shielded V2 pool on BscScan](https://bscscan.com/address/0x5784f456E472DB1b9909BFcC407158BF8E1F9EC0) · [Closed loan](https://zecnb.vercel.app/proof#shielded-loan)
+
+The borrower acknowledged receipt after the custodian returned ZEC. The lender withdrew 2.000383561643835616 USDT and the operator collected 0.000191780821917808 USDT. No debt or available liquidity remained at the end of the test.
+
+The [shielded results](https://zecnb.vercel.app/proof#shielded-trade) summarize the shielded purchase and loan. For review, share only selected transaction references through the local disclosure tool. A shielded-input check can establish that a deposit had zero transparent inputs. The V2 loan contract shows the draw, repayment, acknowledgment and closure. Its commitments keep raw Zcash IDs and the shielded destination off BSC. Matching the public contract alone cannot establish the private receiver.
 
 The registry and detailed accounting below cover the two earlier transparent tests.
 
@@ -68,4 +76,4 @@ The loan paid 0.000383561643835616 USDT in gross lender interest. The lender and
 2. Follow the [repository quick start](../README.md#run-locally). Run `pnpm test:any-fork` for token import and price protection, then `pnpm test:custody` for two borrowers sharing a limited pool. These tests use temporary local balances.
 3. The [custody test guide](custody.md#reproduce-isolated-checks) includes a browser test with a local Zcash regtest node. The browser uses a wallet fixture. On-chain evidence above concerns the separate team mainnet runs.
 
-[Integration guide](../README.md#integration-guide) · [Funding flow](mainnet.md) · [Protected purchases](zec-buys.md) · [Custody contract](../contracts/CustodyPool.sol)
+[Integration guide](../README.md#integration-guide) · [Funding flow](mainnet.md) · [Protected purchases](zec-buys.md) · [Shielded V2 contract](../contracts/CustodyShielded.sol) · [V1 contract](../contracts/CustodyPool.sol)

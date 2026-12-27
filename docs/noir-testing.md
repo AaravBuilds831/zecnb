@@ -1,6 +1,8 @@
 # ZECNB • NoirWallet-only test guide
 
-Original production build [19afdc3](https://github.com/laxmifashionmart-bit/zecnb/commit/19afdc3a0a0a222a09371d7e69561773ca568c71) · [Production site](https://zecnb.vercel.app) · [Noir documentation](https://docs.zknoir.com/)
+> **Archive.** This historical document predates the final mainnet results. See the [current submission](submission.md) and [NoirWallet guide](shielded.md).
+
+Original production build [19afdc3](https://github.com/AaravBuilds831/zecnb/commit/19afdc3a0a0a222a09371d7e69561773ca568c71) · [Production site](https://zecnb.vercel.app) · [Noir documentation](https://docs.zknoir.com/)
 
 **Stop at any security warning.** The production app carries a warning about a previous MetaMask flag. While that notice or a browser or wallet warning is present, do not connect to the public site, sign, or send funds. Never disable protection. Skip any site your browser blocks. Review the local checkout before testing the extension with a dedicated empty account. No seed phrase, private key, viewing key, wallet password or extension backup belongs in ZECNB.
 
