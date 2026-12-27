@@ -15,6 +15,7 @@ minimumReleaseAgeExclude:
   - next@16.5.3
   - eslint-config-next@16.5.3
 overrides:
+  es-toolkit@1.45.1: 1.53.1
   elliptic@6.5.4: 6.6.1
   ws@7.4.6: 7.5.15
   base-x@2.0.6: 3.0.11
